@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Mitra Development Corporation | General Contractor in Calgary, AB | Home Renovations & Commercial Construction</title>
+  <meta name="description" content="Mitra Development Corporation is a trusted general contractor in Calgary specializing in home renovations, commercial construction, remodeling, basement development, kitchens, bathrooms, and project management. Contact us today for a free estimate.">
+  <!-- Open Graph / Twitter / Canonical / Robots / Favicon placeholders -->
+  <meta property="og:title" content="Mitra Development Corporation | General Contractor Calgary">
+  <meta property="og:description" content="Residential & commercial construction with quality, integrity & experience.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.mitradevelopment.ca/">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="#" type="image/x-icon"> <!-- favicon placeholder -->
+
+  <!-- Google Fonts & Font Awesome for icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    /* style.css – fully embedded for single-file delivery */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --navy: #0B2A4A;      /* deep navy */
+      --charcoal: #2D2D2D;
+      --steel: #5A6B7C;
+      --gold: #C89B3C;      /* construction gold accent */
+      --gold-light: #e0b85c;
+      --white: #ffffff;
+      --offwhite: #f8f9fa;
+      --shadow: 0 20px 40px -12px rgba(0,0,0,0.15);
+      --radius: 20px;
+      --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: #1e1e1e;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4 { font-weight: 700; letter-spacing: -0.02em; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 80px 0; }
+
+    /* buttons & glassmorphism */
+    .btn-primary {
+      background: var(--gold);
+      color: #1e1e1e;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: 0 8px 20px rgba(200, 155, 60, 0.3);
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      background: #b3882f;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(200,155,60,0.4);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+      padding: 12px 34px;
+      border-radius: 60px;
+      font-weight: 600;
+      transition: all var(--transition);
+      display: inline-block;
+      text-decoration: none;
+      backdrop-filter: blur(4px);
+    }
+    .btn-secondary:hover {
+      background: var(--white);
+      color: var(--navy);
+      transform: scale(1.02);
+    }
+    .glass { background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.15); }
+
+    /* navigation */
+    nav {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      background: rgba(11, 42, 74, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--white); letter-spacing: -0.5px; }
+    .logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px; left: 0;
+      width: 0%; height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .hamburger span {
+      width: 28px; height: 3px;
+      background: white;
+      border-radius: 4px;
+      transition: all 0.3s;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,6px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-6px); }
+
+    /* hero */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(11,42,74,0.85), rgba(0,0,0,0.6)), url('images/hero.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      color: white;
+      position: relative;
+    }
+    .hero-content { max-width: 720px; animation: fadeUp 1s ease; }
+    .hero h1 { font-size: 3.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+    .hero p { font-size: 1.25rem; opacity: 0.9; margin-bottom: 32px; max-width: 560px; }
+    .hero-buttons { display: flex; gap: 20px; flex-wrap: wrap; }
+
+    /* about, services, etc */
+    .section-title { font-size: 2.8rem; margin-bottom: 16px; color: var(--navy); }
+    .section-subtitle { color: var(--steel); max-width: 700px; margin-bottom: 48px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 30px; }
+    .card {
+      background: white; border-radius: var(--radius); padding: 32px 24px;
+      box-shadow: var(--shadow); transition: all var(--transition);
+      border: 1px solid #f0f0f0;
+      text-align: center;
+    }
+    .card:hover { transform: translateY(-10px); box-shadow: 0 30px 50px -20px rgba(0,0,0,0.2); }
+    .card i { font-size: 3rem; color: var(--gold); margin-bottom: 16px; }
+    .card h3 { margin-bottom: 12px; }
+
+    /* why choose us */
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 24px; }
+    .why-item { background: var(--offwhite); padding: 24px 16px; border-radius: 16px; text-align: center; transition: 0.2s; }
+    .why-item i { font-size: 2.4rem; color: var(--gold); margin-bottom: 8px; }
+
+    /* gallery */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
+      gap: 20px;
+    }
+    .gallery-item {
+      overflow: hidden; border-radius: 16px; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+      background: #eee;
+      height: 220px;
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    /* lightbox */
+    .lightbox {
+      position: fixed; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; z-index: 9999;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90%; max-height: 90%; border-radius: 12px; box-shadow: 0 40px 80px black; }
+
+    /* testimonials carousel */
+    .testimonial-carousel { background: var(--offwhite); padding: 40px 20px; border-radius: var(--radius); }
+    .testimonial-slide { display: none; text-align: center; max-width: 700px; margin: 0 auto; }
+    .testimonial-slide.active { display: block; animation: fade 0.4s; }
+    .stars { color: var(--gold); font-size: 1.6rem; letter-spacing: 6px; }
+    .testimonial-text { font-size: 1.2rem; font-style: italic; margin: 20px 0; color: #1e1e1e; }
+    .testimonial-author { font-weight: 700; color: var(--navy); }
+
+    /* process */
+    .process-steps { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; }
+    .step { background: white; border-radius: 100px; padding: 12px 28px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px; }
+    .step i { color: var(--gold); font-size: 1.8rem; }
+
+    /* CTA banner */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--navy), #0a1d33), url('images/cta-bg.jpg') center/cover;
+      padding: 80px 20px; text-align: center; color: white; border-radius: var(--radius);
+    }
+    .cta-banner h2 { font-size: 2.8rem; }
+
+    /* contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .contact-info i { color: var(--gold); width: 30px; }
+    .contact-form iframe { border-radius: 16px; box-shadow: var(--shadow); }
+
+    /* footer */
+    footer { background: var(--navy); color: rgba(255,255,255,0.8); padding: 60px 0 20px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 40px; }
+    .footer-grid a { color: rgba(255,255,255,0.7); text-decoration: none; display: block; margin: 6px 0; }
+    .footer-grid a:hover { color: var(--gold); }
+    .socials a { display: inline-block; margin-right: 16px; font-size: 1.6rem; color: rgba(255,255,255,0.6); }
+    .socials a:hover { color: var(--gold); }
+
+    /* floating buttons */
+    .float-btn {
+      position: fixed; bottom: 24px; right: 24px; background: var(--gold);
+      padding: 16px 20px; border-radius: 60px; color: #1e1e1e; font-weight: 700;
+      box-shadow: 0 10px 30px rgba(200,155,60,0.4); z-index: 999; display: flex;
+      align-items: center; gap: 10px; text-decoration: none;
+    }
+    .float-call { right: auto; left: 24px; background: #1e7e34; color: white; }
+    .back-top { position: fixed; bottom: 100px; right: 24px; background: var(--navy); color: white; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; cursor: pointer; box-shadow: var(--shadow); z-index: 99; transition: 0.2s; border: none; }
+    .back-top:hover { background: var(--gold); color: #1e1e1e; }
+
+    /* responsive */
+    @media (max-width: 992px) {
+      .hero h1 { font-size: 2.8rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed; top: 70px; left: 0; width: 100%; background: var(--navy);
+        flex-direction: column; padding: 30px; gap: 20px; display: none;
+        border-top: 1px solid rgba(255,255,255,0.1);
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero-buttons { flex-direction: column; align-items: flex-start; }
+      .float-btn { padding: 12px 16px; font-size: 0.9rem; }
+    }
+    @media (max-width: 480px) {
+      .hero { min-height: 90vh; }
+    }
+
+    /* animations */
+    @keyframes fadeUp { 0% { opacity:0; transform: translateY(30px); } 100% { opacity:1; transform: translateY(0); } }
+    @keyframes fade { 0% { opacity:0.3; } 100% { opacity:1; } }
+    .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* scroll progress */
+    .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--gold); z-index: 9999; width: 0%; transition: width 0.1s; }
+  </style>
+</head>
+<body>
+  <!-- scroll progress -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">Mitra<span>.</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+        <span style="background:var(--gold); padding:6px 18px; border-radius:40px; font-weight:700; font-size:0.9rem; color:#1e1e1e;">Est. 2005</span>
+        <span style="opacity:0.7;">General Contractor</span>
+      </div>
+      <h1>Building Calgary with Quality, Integrity & Experience.</h1>
+      <p>Mitra Development Corporation delivers residential and commercial construction projects with exceptional craftsmanship and attention to detail.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary"><i class="fas fa-pencil-alt"></i> Get a Free Quote</a>
+        <a href="tel:+14032805322" class="btn-secondary"><i class="fas fa-phone-alt"></i> Call Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="container fade-in">
+    <span style="color:var(--gold); font-weight:600;">ABOUT US</span>
+    <h2 class="section-title">Calgary’s Trusted General Contractor</h2>
+    <p class="section-subtitle">Mitra Development Corporation specializes in residential & commercial construction, renovations, interior remodeling, exterior improvements, project management, and general contracting. We are dedicated to quality workmanship, honest communication, reliable timelines, and customer satisfaction.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:20px; margin-top:20px;">
+      <span style="background:var(--offwhite); padding:10px 24px; border-radius:40px;"><i class="fas fa-check-circle" style="color:var(--gold);"></i> Skilled Tradespeople</span>
+      <span style="background:var(--offwhite); padding:10px 24px; border-radius:40px;"><i class="fas fa-check-circle" style="color:var(--gold);"></i> Quality Craftsmanship</span>
+      <span style="background:var(--offwhite); padding:10px 24px; border-radius:40px;"><i class="fas fa-check-circle" style="color:var(--gold);"></i> Honest Communication</span>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" style="background:var(--offwhite);">
+    <div class="container fade-in">
+      <span style="color:var(--gold); font-weight:600;">SERVICES</span>
+      <h2 class="section-title">What We Build</h2>
+      <div class="grid-3">
+        <div class="card"><i class="fas fa-home"></i><h3>Home Renovations</h3><p>Full-scale residential upgrades</p></div>
+        <div class="card"><i class="fas fa-layer-group"></i><h3>Basement Development</h3><p>Transform unused space</p></div>
+        <div class="card"><i class="fas fa-kitchen-set"></i><h3>Kitchen Renovations</h3><p>Modern & functional kitchens</p></div>
+        <div class="card"><i class="fas fa-bath"></i><h3>Bathroom Renovations</h3><p>Spa-like bathrooms</p></div>
+        <div class="card"><i class="fas fa-building"></i><h3>Commercial Construction</h3><p>Office & retail spaces</p></div>
+        <div class="card"><i class="fas fa-chair"></i><h3>Office Renovations</h3><p>Productive work environments</p></div>
+        <div class="card"><i class="fas fa-tools"></i><h3>General Contracting</h3><p>Full project management</p></div>
+        <div class="card"><i class="fas fa-paint-roller"></i><h3>Interior Finishing</h3><p>Premium interior details</p></div>
+        <div class="card"><i class="fas fa-hard-hat"></i><h3>Exterior Renovations</h3><p>Windows, siding, roofing</p></div>
+        <div class="card"><i class="fas fa-project-diagram"></i><h3>Project Management</h3><p>On-time, on-budget delivery</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="container fade-in">
+    <h2 class="section-title">Why Mitra?</h2>
+    <div class="why-grid">
+      <div class="why-item"><i class="fas fa-certificate"></i><p>Licensed & Experienced</p></div>
+      <div class="why-item"><i class="fas fa-map-pin"></i><p>Trusted Local Contractor</p></div>
+      <div class="why-item"><i class="fas fa-medal"></i><p>Quality Craftsmanship</p></div>
+      <div class="why-item"><i class="fas fa-comments"></i><p>Transparent Communication</p></div>
+      <div class="why-item"><i class="fas fa-clock"></i><p>On-Time Delivery</p></div>
+      <div class="why-item"><i class="fas fa-dollar-sign"></i><p>Competitive Pricing</p></div>
+      <div class="why-item"><i class="fas fa-smile"></i><p>Customer Satisfaction</p></div>
+      <div class="why-item"><i class="fas fa-search"></i><p>Attention to Detail</p></div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" style="background:var(--offwhite);">
+    <div class="container fade-in">
+      <h2 class="section-title">Project Gallery</h2>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- images replace: images/project1.jpg etc. -->
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=300&fit=crop" alt="Project 1 - modern home" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&h=300&fit=crop" alt="Project 2 - kitchen" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop" alt="Project 3 - bathroom" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&h=300&fit=crop" alt="Project 4 - commercial" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&h=300&fit=crop" alt="Project 5 - exterior" loading="lazy"></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600607687644-aac4c3eac7f4?w=400&h=300&fit=crop" alt="Project 6 - basement" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox"><img src="" alt="enlarged" id="lightboxImg"><span style="position:absolute;top:30px;right:40px;font-size:3rem;color:white;cursor:pointer;" id="closeLightbox">&times;</span></div>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="container fade-in">
+    <h2 class="section-title">What Our Clients Say</h2>
+    <div class="testimonial-carousel">
+      <div class="testimonial-slide active"><div class="stars">★★★★★</div><p class="testimonial-text">"We are just in the final stages of completing a home renovation. Mitra, as our contractor, has been a pleasure to deal with. A renovation is a daunting task, but with Mitra as the GC, we didn't have a single headache and knew we were in good hands from day one. Everyone that stepped foot in our house was fantastic, skilled, and had a high attention to detail. Thanks for making this easy for us!"</p><p class="testimonial-author">— Jeff Dyck</p></div>
+      <div class="testimonial-slide"><div class="stars">★★★★★</div><p class="testimonial-text">"Excellent workmanship and very professional team. The project stayed on schedule and the results exceeded our expectations."</p><p class="testimonial-author">— Sarah M.</p></div>
+      <div class="testimonial-slide"><div class="stars">★★★★★</div><p class="testimonial-text">"Very easy to communicate with throughout the renovation. Highly recommend Mitra Development."</p><p class="testimonial-author">— Michael T.</p></div>
+      <div class="testimonial-slide"><div class="stars">★★★★★</div><p class="testimonial-text">"Quality work from start to finish. Everyone was respectful, organized, and knowledgeable."</p><p class="testimonial-author">— Amanda R.</p></div>
+      <div class="testimonial-slide"><div class="stars">★★★★★</div><p class="testimonial-text">"Our office renovation was completed on time and with great attention to detail."</p><p class="testimonial-author">— David L.</p></div>
+      <div class="testimonial-slide"><div class="stars">★★★★★</div><p class="testimonial-text">"They kept us informed throughout the project and delivered exactly what they promised."</p><p class="testimonial-author">— Chris W.</p></div>
+      <div style="display:flex; justify-content:center; gap:16px; margin-top:20px;"><button id="prevTestimonial" style="background:var(--gold); border:none; padding:8px 20px; border-radius:40px; font-weight:700;">‹</button><button id="nextTestimonial" style="background:var(--gold); border:none; padding:8px 20px; border-radius:40px; font-weight:700;">›</button></div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section style="background:var(--offwhite);">
+    <div class="container fade-in">
+      <h2 class="section-title">Our Process</h2>
+      <div class="process-steps">
+        <div class="step"><i class="fas fa-comments"></i> 1. Consultation</div>
+        <div class="step"><i class="fas fa-drafting-compass"></i> 2. Planning</div>
+        <div class="step"><i class="fas fa-hard-hat"></i> 3. Construction</div>
+        <div class="step"><i class="fas fa-check-double"></i> 4. Completion</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="container fade-in">
+    <div class="cta-banner">
+      <h2>Ready to Start Your Next Project?</h2>
+      <p style="margin:16px 0; font-size:1.2rem;">Get your free estimate today.</p>
+      <a href="#contact" class="btn-primary" style="background:white; color:var(--navy); box-shadow:0 8px 24px rgba(0,0,0,0.2);">Request Your Free Estimate</a>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container fade-in">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p><i class="fas fa-map-marker-alt"></i> 1815 27 Ave NE, Calgary, AB T2E 7E1</p>
+        <p><i class="fas fa-phone"></i> (403) 280-5322</p>
+        <p><i class="fas fa-clock"></i> Mon-Fri: 8am – 6pm</p>
+        <div style="margin-top:20px; border-radius:12px; overflow:hidden; height:200px;">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2507.149353229746!2d-114.031998284237!3d51.07642897957007!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x53716f9f7a4c5b4b%3A0x8d5b1c4b9a2e8f1f!2s1815%2027%20Ave%20NE%2C%20Calgary%2C%20AB%20T2E%207E1!5e0!3m2!1sen!2sca!4v1678912345678" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+      <!-- Tally form embed -->
+      <div class="contact-form">
+        <iframe data-tally-src="https://tally.so/embed/Y5Xklz?alignLeft=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="849" frameborder="0" marginheight="0" marginwidth="0" title="Request a Free Quote"></iframe>
+        <script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div><h3 style="color:white;">Mitra<span style="color:var(--gold);">.</span></h3><p style="margin-top:8px;">General Contractor Calgary</p></div>
+      <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a></div>
+      <div><h4>Services</h4><a href="#">Renovations</a><a href="#">Commercial</a><a href="#">Project Mgmt</a></div>
+      <div><h4>Hours</h4><p>Mon-Fri 8am-6pm</p><p>(403) 280-5322</p><div class="socials"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin"></i></a></div></div>
+    </div>
+    <div style="text-align:center; border-top:1px solid rgba(255,255,255,0.1); padding-top:30px; margin-top:30px; font-size:0.9rem;">
+      © 2026 Mitra Development Corp. | <a href="#" style="color:rgba(255,255,255,0.6);">Privacy Policy</a> | <a href="#" style="color:rgba(255,255,255,0.6);">Terms</a>
+    </div>
+  </footer>
+
+  <!-- floating buttons -->
+  <a href="tel:+14032805322" class="float-btn float-call"><i class="fas fa-phone-alt"></i> Call</a>
+  <a href="#contact" class="float-btn"><i class="fas fa-pencil-alt"></i> Quote</a>
+  <button class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- cookie consent simple -->
+  <div id="cookieBanner" style="position:fixed; bottom:0; left:0; width:100%; background:var(--navy); color:white; padding:16px; display:flex; justify-content:space-between; align-items:center; z-index:999; flex-wrap:wrap;">
+    <span>We use cookies to enhance your experience.</span>
+    <div><button id="acceptCookies" style="background:var(--gold); border:none; padding:8px 28px; border-radius:40px; font-weight:700; margin-left:12px;">Accept</button></div>
+  </div>
+
+  <script>
+    // script.js – clean, modern, production ready
+    (function() {
+      // Mobile menu
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        navLinks.classList.toggle('open');
+      });
+
+      // Close menu on link click (mobile)
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('active');
+          navLinks.classList.remove('open');
+        });
+      });
+
+      // Active section highlight & smooth scroll
+      const sections = document.querySelectorAll('section[id]');
+      const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+      window.addEventListener('scroll', function() {
+        let current = '';
+        sections.forEach(section => {
+          const top = section.offsetTop - 100;
+          if (window.scrollY >= top) current = section.getAttribute('id');
+        });
+        navAnchors.forEach(a => {
+          a.classList.remove('active');
+          if (a.getAttribute('href').substring(1) === current) a.classList.add('active');
+        });
+        // progress bar
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById('progressBar').style.width = scrolled + '%';
+      });
+
+      // Back to top
+      document.getElementById('backTop').addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Lightbox gallery
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      document.querySelectorAll('.gallery-item img').forEach(img => {
+        img.addEventListener('click', function() {
+          lightbox.classList.add('active');
+          lightboxImg.src = this.src;
+          lightboxImg.alt = this.alt;
+        });
+      });
+      document.getElementById('closeLightbox').addEventListener('click', function() {
+        lightbox.classList.remove('active');
+      });
+      lightbox.addEventListener('click', function(e) {
+        if (e.target === this) this.classList.remove('active');
+      });
+
+      // Testimonials carousel
+      const slides = document.querySelectorAll('.testimonial-slide');
+      let currentSlide = 0;
+      function showSlide(index) {
+        slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      }
+      document.getElementById('nextTestimonial').addEventListener('click', function() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+      });
+      document.getElementById('prevTestimonial').addEventListener('click', function() {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+      });
+
+      // Cookie consent
+      document.getElementById('acceptCookies').addEventListener('click', function() {
+        document.getElementById('cookieBanner').style.display = 'none';
+      });
+
+      // Fade-in on scroll (Intersection Observer)
+      const faders = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.2 });
+      faders.forEach(el => observer.observe(el));
+
+      console.log('Mitra Development – ready.');
+    })();
+  </script>
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Mitra Development Corporation General Contractor",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1815 27 Ave NE",
+      "addressLocality": "Calgary",
+      "addressRegion": "AB",
+      "postalCode": "T2E 7E1",
+      "addressCountry": "CA"
+    },
+    "telephone": "(403) 280-5322",
+    "openingHours": "Mo-Fr 08:00-18:00",
+    "url": "https://www.mitradevelopment.ca/"
+  }
+  </script>
+</body>
+</html>
